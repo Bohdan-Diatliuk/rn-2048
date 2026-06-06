@@ -21,7 +21,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     reactNativeDelegate = delegate
     reactNativeFactory = factory
 
-    window = UIWindow(frame: UIScreen.main.bounds)
+    window = KeyAwareWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
       withModuleName: "rn2048",
