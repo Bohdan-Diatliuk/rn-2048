@@ -12,54 +12,9 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Board } from './src/components/Board';
+import { DPad } from './src/components/DPad';
 import { ScoreBox } from './src/components/ScoreBox';
 import { useGame } from './src/game';
-import type { Direction } from './src/game';
-
-const CHEVRON_ROTATE: Record<Direction, string> = {
-  up: '-45deg',
-  right: '45deg',
-  down: '135deg',
-  left: '-135deg',
-};
-
-function ChevronIcon({ direction, size, color }: { direction: Direction; size: number; color: string }) {
-  const s = size * 0.38;
-  const t = Math.max(2, Math.round(size * 0.1));
-  return (
-    <View style={{
-      width: s,
-      height: s,
-      borderTopWidth: t,
-      borderRightWidth: t,
-      borderColor: color,
-      transform: [{ rotate: CHEVRON_ROTATE[direction] }],
-    }} />
-  );
-}
-
-function DPad({ onPress, btnSize }: { onPress: (dir: Direction) => void; btnSize: number }) {
-  const btnStyle = { width: btnSize, height: btnSize, borderRadius: btnSize * 0.4 };
-  return (
-    <View style={styles.dpad}>
-      <TouchableOpacity style={[styles.dpadBtn, btnStyle]} onPress={() => onPress('up')}>
-        <ChevronIcon direction="up" size={btnSize} color="#f9f6f2" />
-      </TouchableOpacity>
-      <View style={styles.dpadMiddle}>
-        <TouchableOpacity style={[styles.dpadBtn, btnStyle]} onPress={() => onPress('left')}>
-          <ChevronIcon direction="left" size={btnSize} color="#f9f6f2" />
-        </TouchableOpacity>
-        <View style={{ width: btnSize, height: btnSize }} />
-        <TouchableOpacity style={[styles.dpadBtn, btnStyle]} onPress={() => onPress('right')}>
-          <ChevronIcon direction="right" size={btnSize} color="#f9f6f2" />
-        </TouchableOpacity>
-      </View>
-      <TouchableOpacity style={[styles.dpadBtn, btnStyle]} onPress={() => onPress('down')}>
-        <ChevronIcon direction="down" size={btnSize} color="#f9f6f2" />
-      </TouchableOpacity>
-    </View>
-  );
-}
 
 function GameScreen() {
   const insets = useSafeAreaInsets();
@@ -167,21 +122,6 @@ const styles = StyleSheet.create({
     color: '#f9f6f2',
     fontWeight: '700',
     fontSize: 14,
-  },
-  dpad: {
-    marginTop: 24,
-    alignItems: 'center',
-    gap: 4,
-  },
-  dpadMiddle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  dpadBtn: {
-    backgroundColor: '#bbada0',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   overlay: {
     flex: 1,
