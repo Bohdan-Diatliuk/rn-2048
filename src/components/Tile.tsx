@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { TILE_COLORS } from '../utils/gameLogic';
+import { DEFAULT_TILE_COLORS, TILE_COLORS } from '../theme';
 
 interface Props {
   value: number;
@@ -8,7 +8,7 @@ interface Props {
 }
 
 export function Tile({ value, size }: Props) {
-  const colors = TILE_COLORS[value] ?? { bg: '#3c3a32', text: '#f9f6f2' };
+  const colors = TILE_COLORS[value] ?? DEFAULT_TILE_COLORS;
   const fontSize = value >= 1024 ? size * 0.28 : value >= 128 ? size * 0.33 : size * 0.42;
 
   return (
