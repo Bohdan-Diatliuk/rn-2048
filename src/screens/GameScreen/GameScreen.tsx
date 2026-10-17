@@ -1,21 +1,21 @@
 import React from 'react';
 import {
-  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
   useWindowDimensions,
   View,
 } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Board } from './src/components/Board';
-import { DPad } from './src/components/DPad';
-import { GameOverModal } from './src/components/GameOverModal';
-import { ScoreBox } from './src/components/ScoreBox';
-import { useGame } from './src/game';
-import { useArrowKeys } from './src/hooks';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Board } from '../../components/Board';
+import { DPad } from '../../components/DPad';
+import { GameOverModal } from '../../components/GameOverModal';
+import { ScoreBox } from '../../components/ScoreBox';
+import { useGame } from '../../game';
+import { colors } from '../../theme';
+import { useArrowKeys } from '../../hooks';
 
-function GameScreen() {
+export function GameScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const boardSize = Math.min(width - 32, 500);
@@ -50,19 +50,10 @@ function GameScreen() {
   );
 }
 
-export default function App() {
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle="dark-content" backgroundColor="#faf8ef" />
-      <GameScreen />
-    </SafeAreaProvider>
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#faf8ef',
+    backgroundColor: colors.background,
     alignItems: 'center',
     paddingHorizontal: 16,
   },
@@ -76,7 +67,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 52,
     fontWeight: '900',
-    color: '#776e65',
+    color: colors.textDark,
   },
   scores: {
     flexDirection: 'row',
@@ -90,17 +81,17 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   subtitle: {
-    color: '#776e65',
+    color: colors.textDark,
     fontSize: 13,
   },
   newGameBtn: {
-    backgroundColor: '#8f7a66',
+    backgroundColor: colors.button,
     borderRadius: 6,
     paddingHorizontal: 16,
     paddingVertical: 8,
   },
   newGameText: {
-    color: '#f9f6f2',
+    color: colors.textLight,
     fontWeight: '700',
     fontSize: 14,
   },
