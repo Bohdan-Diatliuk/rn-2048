@@ -1,7 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
-  NativeEventEmitter,
-  NativeModules,
   StatusBar,
   StyleSheet,
   Text,
@@ -15,6 +13,7 @@ import { DPad } from './src/components/DPad';
 import { GameOverModal } from './src/components/GameOverModal';
 import { ScoreBox } from './src/components/ScoreBox';
 import { useGame } from './src/game';
+import { useArrowKeys } from './src/hooks';
 
 function GameScreen() {
   const insets = useSafeAreaInsets();
@@ -23,13 +22,7 @@ function GameScreen() {
   const dpadBtnSize = Math.min(Math.floor(boardSize / 5), 72);
   const { tiles, dying, score, best, status, handleMove, restart } = useGame();
 
-  useEffect(() => {
-    const emitter = new NativeEventEmitter(NativeModules.ArrowKeyModule);
-    const sub = emitter.addListener('arrowKey', ({ direction }) => {
-      handleMove(direction);
-    });
-    return () => sub.remove();
-  }, [handleMove]);
+  useArrowKeys(handleMove);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }]}>
