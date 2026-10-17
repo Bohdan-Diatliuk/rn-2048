@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { DEFAULT_TILE_COLORS, TILE_COLORS } from '../theme';
+import { DEFAULT_TILE_COLORS, TILE_COLORS } from '../../theme';
 
 interface Props {
   value: number;
