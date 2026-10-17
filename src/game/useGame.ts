@@ -1,13 +1,12 @@
 import { useCallback, useState } from 'react';
 import {
-  Tile,
   canMoveTiles,
   hasWonTiles,
   initTiles,
   moveTiles,
-} from '../utils/gameLogic';
+} from './engine';
+import type { Direction, GameStatus, Tile } from './types';
 
-type Status = 'playing' | 'won' | 'lost';
 type GameState = { tiles: Tile[]; dying: Tile[] };
 
 export function useGame() {
@@ -17,10 +16,10 @@ export function useGame() {
   }));
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
-  const [status, setStatus] = useState<Status>('playing');
+  const [status, setStatus] = useState<GameStatus>('playing');
 
   const handleMove = useCallback(
-    (direction: 'left' | 'right' | 'up' | 'down') => {
+    (direction: Direction) => {
       if (status === 'lost') return;
 
       setGame(prev => {

@@ -12,7 +12,8 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Board } from './src/components/Board';
-import { useGame } from './src/hooks/useGame';
+import { useGame } from './src/game';
+import type { Direction } from './src/game';
 
 function ScoreBox({ label, value }: { label: string; value: number }) {
   return (
@@ -22,8 +23,6 @@ function ScoreBox({ label, value }: { label: string; value: number }) {
     </View>
   );
 }
-
-type Direction = 'left' | 'right' | 'up' | 'down';
 
 const CHEVRON_ROTATE: Record<Direction, string> = {
   up: '-45deg',

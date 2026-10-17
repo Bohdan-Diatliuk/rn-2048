@@ -1,11 +1,5 @@
-export const BOARD_SIZE = 4;
-
-export type Tile = {
-  id: number;
-  value: number;
-  row: number;
-  col: number;
-};
+import { BOARD_SIZE, WIN_VALUE } from './constants';
+import type { Direction, Tile } from './types';
 
 let _nextId = 1;
 function newId(): number { return _nextId++; }
@@ -35,8 +29,6 @@ export function initTiles(): Tile[] {
   if (t2) result.push(t2);
   return result;
 }
-
-type Direction = 'left' | 'right' | 'up' | 'down';
 
 export function moveTiles(
   tiles: Tile[],
@@ -115,5 +107,5 @@ export function canMoveTiles(tiles: Tile[]): boolean {
 }
 
 export function hasWonTiles(tiles: Tile[]): boolean {
-  return tiles.some(t => t.value >= 2048);
+  return tiles.some(t => t.value >= WIN_VALUE);
 }

@@ -5,7 +5,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import { Tile as TileData } from '../utils/gameLogic';
+import type { Direction, Tile as TileData } from '../game';
 import { Tile } from './Tile';
 
 const GAP = 8;
@@ -22,7 +22,7 @@ interface Props {
   tiles: TileData[];
   dying: TileData[];
   size: number;
-  onSwipe: (dir: 'left' | 'right' | 'up' | 'down') => void;
+  onSwipe: (dir: Direction) => void;
 }
 
 function cellLeft(col: number, tileSize: number) { return GAP + col * (tileSize + GAP); }
