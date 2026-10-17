@@ -12,17 +12,9 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Board } from './src/components/Board';
+import { ScoreBox } from './src/components/ScoreBox';
 import { useGame } from './src/game';
 import type { Direction } from './src/game';
-
-function ScoreBox({ label, value }: { label: string; value: number }) {
-  return (
-    <View style={styles.scoreBox}>
-      <Text style={styles.scoreLabel}>{label}</Text>
-      <Text style={styles.scoreValue}>{value}</Text>
-    </View>
-  );
-}
 
 const CHEVRON_ROTATE: Record<Direction, string> = {
   up: '-45deg',
@@ -153,24 +145,6 @@ const styles = StyleSheet.create({
   scores: {
     flexDirection: 'row',
     gap: 8,
-  },
-  scoreBox: {
-    backgroundColor: '#bbada0',
-    borderRadius: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    alignItems: 'center',
-    minWidth: 70,
-  },
-  scoreLabel: {
-    color: '#eee4da',
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  scoreValue: {
-    color: '#ffffff',
-    fontSize: 20,
-    fontWeight: '800',
   },
   newGameRow: {
     flexDirection: 'row',
