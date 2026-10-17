@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import {
-  Modal,
   NativeEventEmitter,
   NativeModules,
   StatusBar,
@@ -13,6 +12,7 @@ import {
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Board } from './src/components/Board';
 import { DPad } from './src/components/DPad';
+import { GameOverModal } from './src/components/GameOverModal';
 import { ScoreBox } from './src/components/ScoreBox';
 import { useGame } from './src/game';
 
@@ -52,19 +52,7 @@ function GameScreen() {
 
       <DPad onPress={handleMove} btnSize={dpadBtnSize} />
 
-      <Modal visible={status !== 'playing'} transparent animationType="fade">
-        <View style={styles.overlay}>
-          <View style={styles.dialog}>
-            <Text style={styles.dialogTitle}>
-              {status === 'won' ? 'Ти виграв!' : 'Гра закінчена!'}
-            </Text>
-            <Text style={styles.dialogScore}>Рахунок: {score}</Text>
-            <TouchableOpacity style={styles.dialogBtn} onPress={restart}>
-              <Text style={styles.dialogBtnText}>Грати знову</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+      <GameOverModal status={status} score={score} onRestart={restart} />
     </View>
   );
 }
@@ -122,40 +110,5 @@ const styles = StyleSheet.create({
     color: '#f9f6f2',
     fontWeight: '700',
     fontSize: 14,
-  },
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(250,248,239,0.75)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dialog: {
-    backgroundColor: '#bbada0',
-    borderRadius: 12,
-    padding: 32,
-    alignItems: 'center',
-    gap: 12,
-  },
-  dialogTitle: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: '#f9f6f2',
-  },
-  dialogScore: {
-    fontSize: 18,
-    color: '#f9f6f2',
-    fontWeight: '600',
-  },
-  dialogBtn: {
-    marginTop: 8,
-    backgroundColor: '#8f7a66',
-    borderRadius: 8,
-    paddingHorizontal: 28,
-    paddingVertical: 12,
-  },
-  dialogBtnText: {
-    color: '#f9f6f2',
-    fontWeight: '700',
-    fontSize: 16,
   },
 });
